@@ -4,6 +4,9 @@ let level = 0;
 let cpuClickList = [];
 let userClickList = [];
 const gameButton = document.querySelectorAll('.button');
+const lvl = document.getElementById('level');
+
+window.onload = gameLevel();
 
 const ctrlBtn = document.getElementById('controlBtn');
 ctrlBtn.textContent = btnText();
@@ -14,6 +17,7 @@ ctrlBtn.addEventListener('click', () => {
 
   if (start) {
     level++;
+    gameLevel();
     startGame();
   } else {
     resetGame();
@@ -38,6 +42,10 @@ function buttonClick (event) {
 
 function btnText () {
   return !start ? 'START' : 'QUIT';
+}
+
+function gameLevel () {
+  return lvl.textContent = level;
 }
 
 function startGame () {
@@ -77,6 +85,7 @@ function validateUserClick (event) {
     alert('You lost! Wrong button clicked.');
   } else if (userClickList.length === cpuClickList.length) {
     level++;
+    gameLevel();
     startGame();
   }
 }
@@ -87,4 +96,5 @@ function resetGame () {
   cpuClickList = [];
   userClickList = [];
   ctrlBtn.textContent = btnText();
+  gameLevel();
 }
