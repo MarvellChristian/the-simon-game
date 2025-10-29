@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Simon Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <section class="playground">
+    <header>
+      <h1>THE SIMON GAME</h1>
+    </header>
+  
+    <section class="button-container">
+      <div class="button-list">
+        <div class="button shadow" id="green" onclick="validateUserClick(event)" data-value="0"></div>
+        <div class="button shadow" id="red" onclick="validateUserClick(event)" data-value="1"></div>
+        <div class="button shadow" id="yellow" onclick="validateUserClick(event)" data-value="2"></div>
+        <div class="button shadow" id="blue" onclick="validateUserClick(event)" data-value="3"></div>
+      </div>
+    </section>
+  
+    <footer>
+      <button id="controlBtn" class="control-button shadow"></button>
+    </footer>
+  </section>
+
+  <script src="./index.js"></script>
+</body>
+</html>
